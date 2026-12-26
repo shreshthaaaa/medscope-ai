@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="460" viewBox="0 0 700 460" fill="none">
+  <rect width="700" height="460" rx="8" fill="#F1F6F5"/>
+  <circle cx="572" cy="104" r="79" fill="#DFECE9"/>
+  <rect x="79" y="74" width="217" height="303" rx="6" fill="#FFFFFF" stroke="#DCE7E5" stroke-width="2"/>
+  <rect x="103" y="101" width="168" height="10" rx="5" fill="#368F91"/>
+  <rect x="103" y="124" width="129" height="6" rx="3" fill="#DCE8E6"/>
+  <rect x="103" y="139" width="152" height="6" rx="3" fill="#DCE8E6"/>
+  <rect x="103" y="171" width="168" height="95" rx="4" fill="#EEF5F3"/>
+  <path d="M122 244L150 217L174 228L199 192L229 207L251 183" stroke="#368F91" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="150" cy="217" r="4" fill="#153451"/>
+  <circle cx="199" cy="192" r="4" fill="#153451"/>
+  <rect x="103" y="284" width="168" height="6" rx="3" fill="#DCE8E6"/>
+  <rect x="103" y="300" width="139" height="6" rx="3" fill="#DCE8E6"/>
+  <rect x="103" y="326" width="69" height="24" rx="3" fill="#E8F2F0"/>
+  <text x="116" y="342" fill="#368F91" font-family="Arial,sans-serif" font-size="9" font-weight="700">STUDY A</text>
+  <rect x="402" y="74" width="217" height="303" rx="6" fill="#FFFFFF" stroke="#DCE7E5" stroke-width="2"/>
+  <rect x="426" y="101" width="168" height="10" rx="5" fill="#153451"/>
+  <rect x="426" y="124" width="139" height="6" rx="3" fill="#DCE8E6"/>
+  <rect x="426" y="139" width="152" height="6" rx="3" fill="#DCE8E6"/>
+  <rect x="426" y="171" width="168" height="95" rx="4" fill="#EEF5F3"/>
+  <path d="M445 240L469 229L493 237L520 212L546 220L572 195" stroke="#153451" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="469" cy="229" r="4" fill="#368F91"/>
+  <circle cx="520" cy="212" r="4" fill="#368F91"/>
+  <rect x="426" y="284" width="168" height="6" rx="3" fill="#DCE8E6"/>
+  <rect x="426" y="300" width="126" height="6" rx="3" fill="#DCE8E6"/>
+  <rect x="426" y="326" width="69" height="24" rx="3" fill="#E8F2F0"/>
+  <text x="439" y="342" fill="#153451" font-family="Arial,sans-serif" font-size="9" font-weight="700">STUDY B</text>
+  <path d="M315 217H383M371 205L383 217L371 229" stroke="#8CB9B3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="349" cy="174" r="13" fill="#368F91"/>
+  <circle cx="349" cy="174" r="5" fill="#FFFFFF"/>
+</svg>

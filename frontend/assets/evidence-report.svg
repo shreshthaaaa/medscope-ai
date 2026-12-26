@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200" fill="none">
+  <rect width="360" height="200" rx="6" fill="#EEF5F3"/>
+  <rect x="82" y="24" width="141" height="153" rx="5" fill="#FFFFFF" stroke="#D7E5E2" stroke-width="2"/>
+  <rect x="101" y="43" width="87" height="8" rx="4" fill="#153451"/>
+  <rect x="101" y="61" width="105" height="5" rx="2.5" fill="#DCE7E5"/>
+  <rect x="101" y="75" width="94" height="5" rx="2.5" fill="#DCE7E5"/>
+  <rect x="101" y="94" width="102" height="35" rx="3" fill="#EAF3F1"/>
+  <path d="M111 118L124 108L135 113L147 101L161 112L175 103L193 109" stroke="#368F91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="101" y="140" width="73" height="5" rx="2.5" fill="#DCE7E5"/>
+  <rect x="101" y="153" width="94" height="5" rx="2.5" fill="#DCE7E5"/>
+  <circle cx="262" cy="76" r="28" fill="#D7EAE5"/>
+  <path d="M248 76L258 86L276 66" stroke="#368F91" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="234" y="119" width="90" height="29" rx="4" fill="#FFFFFF" stroke="#D7E5E2" stroke-width="2"/>
+  <text x="249" y="137" fill="#153451" font-family="Arial,sans-serif" font-size="8" font-weight="700">CITED BRIEF</text>
+  <path d="M223 48H246" stroke="#A8C7C1" stroke-width="2" stroke-dasharray="3 4"/>
+</svg>
