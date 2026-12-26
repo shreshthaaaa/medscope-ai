@@ -26,6 +26,16 @@ You can also install dependencies without activating the environment:
 
 No API key is required for basic PubMed or Europe PMC search. Set `PUBMED_EMAIL` and optionally `PUBMED_API_KEY` in `.env` for NCBI identification and rate limits. Restart the server after changing environment variables.
 
+## Deploy on Render
+
+The included `render.yaml` configures a single Render web service for the FastAPI app and its frontend.
+
+1. Push the project to a GitHub repository.
+2. In Render, choose **New + → Blueprint**, connect the repository, and apply the `render.yaml` configuration.
+3. Wait for the service health check to pass, then open the `onrender.com` URL shown in the Render dashboard.
+
+The app does not require API keys for basic PubMed or Europe PMC search. Optional `PUBMED_EMAIL` and `PUBMED_API_KEY` values can be added as Render environment variables. The free Render service uses ephemeral storage: saved research and contact requests in SQLite can be lost when the service restarts or redeploys. Anonymous research history is isolated by a secure browser cookie, not an account; clearing that cookie loses access to that browser's saved history. Do not enter confidential or identifiable patient information.
+
 ## Included workflow
 
 - Search questions are turned into a transparent lexical strategy and sent to both PubMed and Europe PMC.
