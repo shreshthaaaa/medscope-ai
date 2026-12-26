@@ -1,7 +1,8 @@
 from collections import Counter
 import re
+from uuid import UUID, uuid4
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from reportlab.lib.pagesizes import letter
@@ -48,6 +49,26 @@ app = FastAPI(
 app.mount("/css", StaticFiles(directory=FRONTEND_DIR / "css"), name="css")
 app.mount("/js", StaticFiles(directory=FRONTEND_DIR / "js"), name="js")
 app.mount("/assets", StaticFiles(directory=FRONTEND_DIR / "assets"), name="assets")
+
+
+@app.middleware("http")
+async def isolate_anonymous_research(request: Request, call_next):
+    owner_id = request.cookies.get("medscope_owner")
+    try:
+        UUID(owner_id)
+    except (TypeError, ValueError):
+        owner_id = str(uuid4())
+    request.state.owner_id = owner_id
+    response = await call_next(request)
+    response.set_cookie(
+        "medscope_owner",
+        owner_id,
+        httponly=True,
+        secure=request.url.scheme == "https",
+        samesite="lax",
+        max_age=31536000,
+    )
+    return response
 
 
 @app.on_event("startup")
@@ -123,13 +144,15 @@ def create_contact_request(request: ContactRequest):
 
 
 @app.post("/api/research/start")
-async def start_research(request: ResearchRequest):
+async def start_research(request: ResearchRequest, http_request: Request):
     strategy = decompose_question(request.question)
     try:
         results = await search_literature(strategy["pubmed_query"], request.limit)
     except RuntimeError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
-    session_id = save_session(request.question, results["papers"], strategy)
+    session_id = save_session(
+        request.question, results["papers"], strategy, http_request.state.owner_id
+    )
     years = Counter(
         (paper.get("publication_date") or "")[:4]
         for paper in results["papers"]
@@ -184,13 +207,14 @@ def gaps(request: PapersRequest):
 
 
 @app.post("/api/research/report")
-def report(request: ReportRequest):
-    session = get_session(request.session_id)
+def report(request: ReportRequest, http_request: Request):
+    owner_id = http_request.state.owner_id
+    session = get_session(request.session_id, owner_id)
     if session is None:
         raise HTTPException(status_code=404, detail="Research session not found.")
     strategy = session["strategy"] or search_strategy(session["question"])
     content = generate_report(session["question"], strategy, session["papers"])
-    save_report(session["id"], content)
+    save_report(session["id"], content, owner_id)
     return {
         "session_id": session["id"],
         "report": content,
@@ -200,8 +224,8 @@ def report(request: ReportRequest):
 
 
 @app.get("/api/research/report/{session_id}/pdf")
-def report_pdf(session_id: str):
-    session = get_session(session_id)
+def report_pdf(session_id: str, http_request: Request):
+    session = get_session(session_id, http_request.state.owner_id)
     if session is None:
         raise HTTPException(status_code=404, detail="Research session not found.")
     content = session["report"] or generate_report(
@@ -232,20 +256,20 @@ def report_pdf(session_id: str):
 
 
 @app.get("/api/research/history")
-def history():
-    return {"sessions": list_sessions()}
+def history(http_request: Request):
+    return {"sessions": list_sessions(http_request.state.owner_id)}
 
 
 @app.delete("/api/research/history/{session_id}")
-def remove_history(session_id: str):
-    if not delete_session(session_id):
+def remove_history(session_id: str, http_request: Request):
+    if not delete_session(session_id, http_request.state.owner_id):
         raise HTTPException(status_code=404, detail="Research session not found.")
     return {"deleted": True, "session_id": session_id}
 
 
 @app.get("/api/research/session/{session_id}")
-def research_session(session_id: str):
-    session = get_session(session_id)
+def research_session(session_id: str, http_request: Request):
+    session = get_session(session_id, http_request.state.owner_id)
     if session is None:
         raise HTTPException(status_code=404, detail="Research session not found.")
     return session
