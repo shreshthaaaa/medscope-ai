@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research workspace — MEDI-SCOPE AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="workspace-body">
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">M</span><span>MEDI-SCOPE <b>AI</b></span></a><nav class="nav-links"><a href="/">Home</a><a class="active" href="/research">Research</a><a href="/dashboard">Dashboard</a></nav><a class="nav-action" href="/history">History <span>↗</span></a></header>
+  <main class="workspace">
+    <div class="workspace-title"><div><span class="eyebrow">RESEARCH WORKSPACE</span><h1>Evidence search</h1><p>Search real indexed literature. Review strategy, abstracts, and source records before interpreting findings.</p></div><div class="workspace-badge"><span class="pulse-dot"></span> PubMed + Europe PMC</div></div>
+    <form class="search-panel workspace-search" id="research-form"><label for="research-question">Research question</label><div class="search-row"><span class="search-symbol">⌕</span><input id="research-question" name="question" minlength="8" maxlength="500" required placeholder="Describe the question you want to explore"><button class="button button-primary" type="submit"><span>Search literature</span><span>→</span></button></div><div class="search-foot"><span>Queries use BM25 ranking across returned abstracts</span><label for="result-limit">Limit <select id="result-limit"><option value="8">8</option><option value="12" selected>12</option><option value="20">20</option></select></label></div><div class="form-message" id="form-message" role="status"></div></form>
+    <section id="research-results" class="hidden">
+      <div class="strategy-card" id="strategy-card"></div>
+      <div class="stat-grid" id="research-stats"></div>
+      <div class="result-toolbar"><div><h2>Retrieved publications</h2><p id="results-caption">Ranked results</p></div><div class="toolbar-actions"><button class="button button-outline" id="extract-button">Extract evidence</button><button class="button button-outline" id="gaps-button">Explore topic leads</button><button class="button button-primary button-small" id="report-button">Generate evidence brief</button></div></div>
+      <div class="analysis-panel hidden" id="analysis-panel" aria-live="polite"></div>
+      <div class="paper-layout"><div class="paper-list" id="paper-list"></div><aside class="selection-panel"><span class="eyebrow">COMPARE STUDIES</span><h3>Choose records</h3><p>Select two or more papers to see their title/abstract term overlap. This is a lexical comparison, not a judgment about findings.</p><button class="button button-outline full-width" id="compare-button" disabled>Compare selected <span id="selection-count">(0)</span></button><button class="button button-outline full-width" id="validate-button" disabled>Check text pair with local NLI</button><div class="source-legend"><span>Sources</span><p><i class="source-dot pubmed-dot"></i> PubMed</p><p><i class="source-dot epmc-dot"></i> Europe PMC</p><p>Results are deduplicated and ranked with BM25.</p></div></aside></div>
+    </section>
+    <div id="empty-state" class="empty-state"><div class="empty-icon">⌕</div><h2>Your evidence map starts here</h2><p>Enter a research question to search scientific publications and inspect the returned evidence.</p></div>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">M</span><span>MEDI-SCOPE <b>AI</b></span></a><span>Abstract-level research support. Verify source publications.</span></footer>
+  <script src="/js/main.js" defer></script><script src="/js/research.js" defer></script>
+</body>
+</html>

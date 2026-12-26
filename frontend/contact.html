@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact MEDSCOPE AI to ask a question or request a product demonstration.">
+  <title>Contact — MEDSCOPE AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/public.css">
+</head>
+<body class="public-site">
+  <header class="topbar public-topbar"><a class="brand" href="/"><span class="brand-mark molecule-mark">✣</span><span>MEDSCOPE <b>AI</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button><nav class="nav-links public-nav" id="primary-nav" aria-label="Main navigation"><a href="/">Home</a><a href="/about">About</a><a href="/platform">Platform</a><a href="/solutions">Solutions</a><a href="/insights">Research insights</a><div class="nav-cta-group"><a class="nav-text-link active" href="/contact">Contact</a><a class="button button-primary button-small" href="/research">Start research <span>→</span></a></div></nav></header>
+  <main>
+    <section class="contact-layout">    <div class="contact-intro"><span class="eyebrow">CONTACT &amp; REQUEST A DEMO</span><h1>Let’s talk about your research workflow.</h1><p>Tell us what you are exploring or what you would like to see in a demonstration. Your request will be saved by this application.</p><img class="contact-illustration" src="/assets/lab-workbench.svg" alt="Illustration of a research workspace with study notes and scientific tools"><div class="contact-note"><span>✣</span><div><b>Research-first conversations</b><small>Share your workflow needs—please do not include patient-identifiable or confidential health information.</small></div></div><p class="contact-disclaimer">Outbound email is not configured in this installation. The form confirms when your request is received and stored.</p></div>
+      <form class="contact-form" id="contact-form">
+        <div class="form-heading"><span class="eyebrow">SEND A REQUEST</span><h2>How can we help?</h2><p>All fields are required.</p></div>
+        <label for="contact-name">Name</label><input id="contact-name" name="name" autocomplete="name" minlength="2" maxlength="120" required placeholder="Your name">
+        <label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="you@organisation.org">
+        <label for="contact-organisation">Organisation</label><input id="contact-organisation" name="organization" autocomplete="organization" minlength="2" maxlength="160" required placeholder="University, institution or company">
+        <label for="contact-message">Message</label><textarea id="contact-message" name="message" minlength="10" maxlength="4000" required rows="5" placeholder="Tell us what you would like to explore"></textarea>
+        <button class="button button-primary contact-submit" type="submit">Request a demo <span aria-hidden="true">→</span></button>
+        <div class="contact-feedback" id="contact-feedback" role="status" aria-live="polite"></div>
+        <small class="privacy-note">Do not submit patient-identifiable information or sensitive clinical data.</small>
+      </form>
+    </section>
+  </main>
+  <footer class="public-footer"><div class="footer-main"><div class="footer-brand-col"><a class="brand" href="/"><span class="brand-mark molecule-mark">✣</span><span>MEDSCOPE <b>AI</b></span></a><p>Evidence you can trace. Intelligence you can question.</p></div><div class="footer-links"><b>Explore</b><a href="/about">About us</a><a href="/platform">Platform</a><a href="/solutions">Solutions</a></div><div class="footer-links"><b>Research</b><a href="/insights">Research insights</a><a href="/research">Start research</a></div><div class="footer-links"><b>Connect</b><a href="/contact">Contact &amp; demo</a><a href="/history">Research history</a></div></div><div class="footer-bottom"><span>© MEDSCOPE AI · Evidence intelligence for research and learning.</span><span>Research support only. Not a substitute for professional medical judgement.</span></div></footer>
+  <script src="/js/public.js" defer></script>
+</body>
+</html>

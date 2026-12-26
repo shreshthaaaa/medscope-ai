@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — MEDSCOPE AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body class="workspace-body">
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">✣</span><span>MEDSCOPE <b>AI</b></span></a><nav class="nav-links"><a href="/">Home</a><a href="/research">Research</a><a class="active" href="/dashboard">Dashboard</a></nav><a class="nav-action" href="/history">History <span>↗</span></a></header>
+  <main class="workspace dashboard-workspace">
+    <section class="dashboard-hero">
+      <div class="dashboard-hero-copy">
+        <span class="eyebrow"><span class="pulse-dot"></span> YOUR EVIDENCE WORKSPACE</span>
+        <h1>A clearer view of your evidence.</h1>
+        <p id="dashboard-question">Explore publication records, study details and source-linked research in one place.</p>
+        <div class="dashboard-hero-actions"><a class="button button-primary" href="/research">Start new research <span>→</span></a><a class="dashboard-secondary-link" href="/history">View research history <span>↗</span></a></div>
+      </div>
+      <div class="dashboard-hero-art"><img src="/assets/dashboard-evidence.svg" alt="Illustration of publication metrics, a timeline chart and evidence themes"></div>
+      <div class="dashboard-hero-caption"><span>✣</span> Illustration only · charts below reflect the selected research data</div>
+    </section>
+    <div class="stat-grid" id="dashboard-stats"></div>
+    <div class="chart-grid"><article class="chart-card"><div class="chart-heading"><div><h2>Publication timeline</h2><p>Records with publication year in this result set</p></div><span class="chart-icon">↗</span></div><div class="chart-wrap"><canvas id="timeline-chart"></canvas></div></article><article class="chart-card"><div class="chart-heading"><div><h2>Topic signals</h2><p>Frequent abstract terms · not a topic model</p></div><span class="chart-icon">⌗</span></div><div class="chart-wrap"><canvas id="topic-chart"></canvas></div></article></div>
+    <div class="dashboard-lower"><article class="chart-card"><div class="chart-heading"><div><h2>Evidence coverage</h2><p>Availability of abstracts in returned records</p></div></div><div class="coverage-content" id="coverage-content"></div></article><article class="chart-card source-card"><div class="chart-heading"><div><h2>Source status</h2><p>Live API retrieval status for this search</p></div></div><div id="source-status"></div><div class="dashboard-note">Model-based contradiction detection and semantic embeddings are not enabled unless you configure optional local models. No clinical certainty is inferred.</div></article></div>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="/"><span class="brand-mark">✣</span><span>MEDSCOPE <b>AI</b></span></a><span>Descriptive metrics are limited to retrieved records.</span></footer>
+  <script src="/js/dashboard.js" defer></script>
+</body>
+</html>
