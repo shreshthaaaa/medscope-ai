@@ -15,7 +15,7 @@ Copy-Item .env.example .env
 uvicorn main:app --reload
 ```
 
-Open [https://medscope-ai-xn1j.onrender.com/]. The public website includes Home, About, Platform, Solutions, Research Insights, and Contact pages. The API documentation is at `/docs`; `/api/health` reports service status.
+Open []. The public website includes Home, Ahttps://medscope-ai-xn1j.onrender.com/bout, Platform, Solutions, Research Insights, and Contact pages. The API documentation is at `/docs`; `/api/health` reports service status.
 
 You can also install dependencies without activating the environment:
 
