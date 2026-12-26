@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styl.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-text">Fetching weather…</div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <div class="app">
+
+    <!-- LEFT PANEL -->
+    <aside class="left" id="hero">
+      <div class="blob blob1"></div>
+      <div class="blob blob2"></div>
+      <div class="blob blob3"></div>
+
+      <!-- Brand -->
+      <div class="brand">
+        <span class="brand-icon">🌐</span>
+        <span class="brand-name">WeatherLens</span>
+      </div>
+
+      <!-- Search with live dropdown -->
+      <div class="search-wrap" id="search-wrap">
+        <span class="search-ico">⌕</span>
+        <input
+          type="text"
+          id="search"
+          placeholder="Search city, state or region…"
+          autocomplete="off"
+        />
+        <div id="dropdown" class="dropdown hidden"></div>
+      </div>
+
+      <!-- City info -->
+      <div class="city-block">
+        <h1 class="city-name" id="city-name">—</h1>
+        <p class="city-sub" id="city-sub">Search a location to begin</p>
+
+        <div class="temp-row">
+          <div class="w-icon" id="w-icon">🌍</div>
+          <div class="temp-stack">
+            <div class="main-temp" id="main-temp">--°</div>
+            <div class="feels" id="feels">Feels like --°C</div>
+          </div>
+        </div>
+
+        <div class="condition" id="condition">—</div>
+      </div>
+
+      <!-- Sun times -->
+      <div class="sun-row">
+        <div class="sun-card">
+          <div class="sun-emo">🌅</div>
+          <div>
+            <div class="sun-label">Sunrise</div>
+            <div class="sun-time" id="sunrise">--:--</div>
+          </div>
+        </div>
+        <div class="sun-card">
+          <div class="sun-emo">🌇</div>
+          <div>
+            <div class="sun-label">Sunset</div>
+            <div class="sun-time" id="sunset">--:--</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="right">
+
+      <!-- 5-day forecast strip -->
+      <section class="forecast-strip" id="forecast">
+        <div class="fc-card ph"></div>
+        <div class="fc-card ph"></div>
+        <div class="fc-card ph"></div>
+        <div class="fc-card ph"></div>
+        <div class="fc-card ph"></div>
+      </section>
+
+      <!-- Bottom grid -->
+      <div class="bottom-grid">
+
+        <div class="col-left">
+          <!-- Chart -->
+          <div class="panel">
+            <div class="panel-top">
+              <span class="panel-title">7-Day Temperature Forecast</span>
+              <span class="panel-pill">Max / Min</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="chart"></canvas>
+            </div>
+          </div>
+
+          <!-- AQI -->
+          <div class="panel">
+            <div class="panel-top">
+              <span class="panel-title">Air Quality Index</span>
+              <span class="aqi-badge" id="aqi-badge">—</span>
+            </div>
+            <div class="aqi-body">
+              <div class="aqi-ring-wrap">
+                <canvas id="aqi-ring" width="120" height="120"></canvas>
+                <div class="aqi-center">
+                  <div class="aqi-lbl">AQI</div>
+                  <div class="aqi-num" id="aqi-num">--</div>
+                </div>
+              </div>
+              <div class="aqi-legend">
+                <div class="aqi-row"><span class="aqi-dot" style="background:#22c55e"></span>Good (0–50)</div>
+                <div class="aqi-row"><span class="aqi-dot" style="background:#eab308"></span>Moderate (51–100)</div>
+                <div class="aqi-row"><span class="aqi-dot" style="background:#f97316"></span>Unhealthy (101–150)</div>
+                <div class="aqi-row"><span class="aqi-dot" style="background:#ef4444"></span>Poor (151+)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics -->
+        <div class="col-right">
+          <div class="panel metrics-panel">
+            <div class="panel-top"><span class="panel-title">Weather Metrics</span></div>
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <div class="metric-top"><span class="m-ico">💧</span><span class="m-label">Humidity</span></div>
+                <div class="m-val" id="m-hum">--</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-top"><span class="m-ico">💨</span><span class="m-label">Wind</span></div>
+                <div class="m-val" id="m-wind">--</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-top"><span class="m-ico">👁️</span><span class="m-label">Visibility</span></div>
+                <div class="m-val" id="m-vis">--</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-top"><span class="m-ico">🌡️</span><span class="m-label">Pressure</span></div>
+                <div class="m-val" id="m-pres">--</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-top"><span class="m-ico">☀️</span><span class="m-label">UV Index</span></div>
+                <div class="m-val" id="m-uv">--</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-top"><span class="m-ico">🌧️</span><span class="m-label">Rainfall</span></div>
+                <div class="m-val" id="m-rain">--</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
