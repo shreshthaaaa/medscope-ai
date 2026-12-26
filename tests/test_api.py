@@ -156,6 +156,39 @@ class ResearchApiTests(unittest.TestCase):
         self.assertEqual(self.client.delete(f"/api/research/history/{session_id}").status_code, 200)
         self.assertEqual(self.client.get(f"/api/research/session/{session_id}").status_code, 404)
 
+    def test_research_history_is_scoped_to_browser_cookie(self):
+        started = self.client.post("/api/research/start", json={
+            "question": "Heart failure treatment outcomes",
+            "limit": 8,
+        })
+        self.assertEqual(started.status_code, 200, started.text)
+        session_id = started.json()["session_id"]
+
+        with TestClient(app) as other_client:
+            self.assertNotEqual(
+                self.client.cookies.get("medscope_owner"),
+                other_client.cookies.get("medscope_owner"),
+            )
+            self.assertEqual(other_client.get("/api/research/history").json()["sessions"], [])
+            self.assertEqual(
+                other_client.get(f"/api/research/session/{session_id}").status_code, 404
+            )
+            self.assertEqual(
+                other_client.post(
+                    "/api/research/report", json={"session_id": session_id}
+                ).status_code,
+                404,
+            )
+            self.assertEqual(
+                other_client.delete(f"/api/research/history/{session_id}").status_code,
+                404,
+            )
+
+        self.assertEqual(
+            self.client.get("/api/research/history").json()["sessions"][0]["id"],
+            session_id,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
