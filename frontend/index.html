@@ -4,119 +4,97 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Find and compare published medical research with source links, abstract-level details, and clear evidence limitations.">
-  <title>MEDSCOPE AI — Source-linked medical research</title>
+  <meta name="description" content="Search biomedical literature and review clear, traceable evidence from linked publication records.">
+  <title>EvidenceLens — Traceable medical research</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/public.css">
 </head>
 <body class="public-site">
-  <header class="topbar public-topbar">
-    <a class="brand" href="/" aria-label="MEDSCOPE AI home"><span class="brand-mark molecule-mark" aria-hidden="true">✣</span><span>MEDSCOPE <b>AI</b></span></a>
+  <header class="topbar public-topbar site-header">
+    <a class="brand" href="/" aria-label="EvidenceLens home"><span class="brand-mark molecule-mark" aria-hidden="true">◎</span><span>EvidenceLens</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
     <nav class="nav-links public-nav" id="primary-nav" aria-label="Main navigation">
-      <a class="active" href="/">Home</a><a href="/about">About</a><a href="/platform">Platform</a><a href="/solutions">Solutions</a><a href="/insights">Research insights</a>
-      <div class="nav-cta-group"><a class="nav-text-link" href="/contact">Contact</a><a class="button button-primary button-small" href="/research">Start research <span aria-hidden="true">→</span></a></div>
+      <a href="/" aria-current="page">Home</a><a href="/research">Research</a><a href="/dashboard">Workspace</a><a href="/history">History</a><a href="/about">About</a><a href="/contact">Contact</a><a class="button button-primary button-small" href="/research">Start research <span aria-hidden="true">→</span></a>
     </nav>
   </header>
   <main>
-    <section class="hero-shell public-hero">
+    <section class="hero-shell public-hero product-hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="pulse-dot"></span> CLINICAL RESEARCH &amp; EVIDENCE INTELLIGENCE</div>
-        <h1>Find and compare published medical research, <span>with every source linked.</span></h1>
-        <p class="hero-lede">Search PubMed and Europe PMC, inspect abstract-reported details, and compare study records. Review the original papers before drawing conclusions; this is a research tool, not medical advice.</p>
-        <div class="hero-actions"><a class="button button-primary" href="/research">Start research <span aria-hidden="true">→</span></a><a class="button button-outline" href="/platform">Explore the platform <span aria-hidden="true">↗</span></a></div>
-        <div class="trust-row"><span class="trust-check">✓</span> Indexed publication records <span class="trust-separator">·</span> Direct source links <span class="trust-separator">·</span> Abstract-level review</div>
+        <div class="eyebrow"><span class="pulse-dot"></span> BIOMEDICAL LITERATURE, MADE TRACEABLE</div>
+        <h1>Clear, traceable research evidence starts with a question.</h1>
+        <p class="hero-lede">Search real records from PubMed and Europe PMC. See what the abstracts report, compare studies, and follow every source.</p>
+        <form class="home-search-form" id="home-search-form">
+          <label for="home-question">What would you like to find out?</label>
+          <div class="home-search-row">
+            <input id="home-question" name="question" type="search" minlength="8" maxlength="500" required placeholder="e.g. Do SGLT2 inhibitors reduce heart failure hospitalization?" autocomplete="off">
+            <button class="button button-primary" id="home-search-submit" type="submit">Search studies <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="sample-question-group" aria-label="Try a sample question">
+            <span>Try one:</span>
+            <button type="button" class="sample-question" data-question="What cardiovascular outcomes are reported for SGLT2 inhibitors in heart failure?">SGLT2 inhibitors &amp; heart failure</button>
+            <button type="button" class="sample-question" data-question="What are the cardiovascular outcomes of GLP-1 receptor agonists in adults with type 2 diabetes?">GLP-1 medicines &amp; diabetes</button>
+            <button type="button" class="sample-question" data-question="What does research report about aspirin for primary prevention of cardiovascular disease?">Aspirin &amp; prevention</button>
+          </div>
+          <p class="home-search-message" id="home-search-message" role="status" aria-live="polite"></p>
+        </form>
+        <p class="cold-start-note">Using Render’s free service? After inactivity, the first search may take about 50 seconds to wake up.</p>
       </div>
-      <div class="hero-visual" aria-label="Illustration of scientific evidence discovery">
-        <div class="visual-glow"></div>
-        <div class="visual-card visual-main evidence-visual">
-          <div class="visual-card-head"><span class="tiny-icon">✣</span> Evidence discovery <span class="live-label"><i></i> SOURCE-LINKED</span></div>
-          <div class="visual-question">From a focused question to a clearer evidence map</div>
-          <div class="evidence-path"><span>Question</span><i></i><span>Studies</span><i></i><span>Evidence</span></div>
-          <div class="visual-paper"><span class="paper-icon">⌕</span><div><b>Search indexed literature</b><small>PubMed · Europe PMC</small></div><span class="paper-check">✓</span></div>
-          <div class="visual-paper"><span class="paper-icon">▤</span><div><b>Structure reported details</b><small>Abstract-level extraction</small></div><span class="paper-check">✓</span></div>
-          <div class="visual-paper"><span class="paper-icon">↗</span><div><b>Review with source links</b><small>Verify each publication</small></div><span class="paper-check">✓</span></div>
-          <div class="visual-foot"><span class="visual-note-mark">✳</span><span>Evidence you can trace. Intelligence you can question.</span></div>
+      <figure class="product-hero-image">
+        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Healthcare researchers reviewing medical information together" fetchpriority="high" decoding="async">
+        <figcaption>Image via <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a></figcaption>
+        <div class="image-caption"><span class="caption-dot"></span><span>Find the paper. Check the evidence.</span></div>
+      </figure>
+    </section>
+
+    <section class="home-results-section" id="home-results" aria-labelledby="home-results-title" aria-live="polite">
+      <div class="home-results-inner">
+        <div class="home-results-heading">
+          <div><span class="eyebrow">LIVE LITERATURE SEARCH</span><h2 id="home-results-title">Your evidence snapshot</h2></div>
+          <p id="home-results-caption">Choose a sample question or enter your own to retrieve current indexed records.</p>
         </div>
-        <div class="floating-note"><span class="note-icon">⌖</span><span><b>Built for careful research</b><small>Not a clinical decision tool</small></span></div>
-        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-      </div>
-    </section>
-
-    <section class="public-example section-block" aria-labelledby="example-heading">
-      <div class="example-heading">
-        <div><span class="eyebrow">A WORKED EXAMPLE · PUBMED ABSTRACTS</span><h2 id="example-heading">A real question, two trials, and a cautious brief.</h2></div>
-        <p>These published records illustrate how findings can be summarized with citations close by. This is a fixed example, not a live search.</p>
-      </div>
-      <div class="example-question"><span class="example-label">QUESTION</span><p>What cardiovascular outcomes did EMPA-REG OUTCOME and DECLARE-TIMI 58 report in adults with type 2 diabetes?</p></div>
-      <div class="example-grid">
-        <div class="example-studies" aria-label="Studies in the example">
-          <article class="example-study">
-            <div class="example-study-meta"><span>RANDOMIZED TRIAL · 2015</span><span>7,020 participants</span></div>
-            <h3><a href="https://pubmed.ncbi.nlm.nih.gov/26378978/" target="_blank" rel="noopener noreferrer">Empagliflozin, Cardiovascular Outcomes, and Mortality in Type 2 Diabetes</a></h3>
-            <p class="example-citation">Zinman et al. · <i>New England Journal of Medicine</i> · PMID 26378978</p>
-            <p><b>Abstract result:</b> The primary cardiovascular composite occurred in 10.5% vs 12.1% (empagliflozin vs placebo); HR 0.86 (95.02% CI 0.74–0.99). Median follow-up: 3.1 years.</p>
-          </article>
-          <article class="example-study">
-            <div class="example-study-meta"><span>RANDOMIZED TRIAL · 2019</span><span>17,160 participants</span></div>
-            <h3><a href="https://pubmed.ncbi.nlm.nih.gov/30415602/" target="_blank" rel="noopener noreferrer">Dapagliflozin and Cardiovascular Outcomes in Type 2 Diabetes</a></h3>
-            <p class="example-citation">Wiviott et al. · <i>New England Journal of Medicine</i> · PMID 30415602</p>
-            <p><b>Abstract result:</b> MACE was 8.8% vs 9.4% (HR 0.93, 95% CI 0.84–1.03; not significant). Cardiovascular death or heart-failure hospitalization was 4.9% vs 5.8% (HR 0.83). Median follow-up: 4.2 years.</p>
-          </article>
+        <div class="home-results-content" id="home-results-content">
+          <div class="home-results-empty"><span aria-hidden="true">⌕</span><p>Real search results and source-linked study details will appear here.</p></div>
         </div>
-        <aside class="example-brief" aria-labelledby="example-brief-heading">
-          <span class="example-label">EXAMPLE BRIEF</span>
-          <h3 id="example-brief-heading">What these abstracts do—and don’t—say</h3>
-          <p>EMPA-REG reported a reduction in its primary cardiovascular composite. DECLARE-TIMI 58 did not show a significant reduction in MACE; its lower cardiovascular-death-or-heart-failure-hospitalization composite was driven mainly by fewer heart-failure hospitalizations.</p>
-          <p class="example-caveat"><b>Important:</b> These were separate placebo-controlled trials, not a head-to-head comparison. Their populations and outcome definitions differ. This abstract-level summary is not a treatment recommendation.</p>
-          <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/26378978/" target="_blank" rel="noopener noreferrer">Open EMPA-REG on PubMed <span>↗</span></a>
-          <a class="text-link" href="https://pubmed.ncbi.nlm.nih.gov/30415602/" target="_blank" rel="noopener noreferrer">Open DECLARE-TIMI 58 on PubMed <span>↗</span></a>
-        </aside>
       </div>
     </section>
 
-    <section class="public-founder section-block" aria-labelledby="founder-heading">
-      <div class="founder-mark" aria-hidden="true">S</div>
-      <div class="founder-copy">
-        <span class="eyebrow">WHY THIS PROJECT EXISTS</span>
-        <h2 id="founder-heading">I’m Shreshtha, creator and developer of MEDSCOPE AI.</h2>
-        <p>I started this independent project to make it easier to move from a research question to a useful, source-linked reading list—without losing sight of the papers behind each finding.</p>
-        <p>MEDSCOPE AI is a research and learning tool, not a clinically validated product. Its indexed records and abstract-level summaries need to be checked against the original publications.</p>
-        <a class="text-link" href="/about">Read about the project’s mission <span>→</span></a>
-      </div>
-    </section>
-
-    <section class="public-capabilities section-block" id="capabilities">
-      <div class="section-heading"><span class="eyebrow">RESEARCH TOOLS</span><h2>Make published evidence easier to review.</h2><p>Four focused capabilities help organize what indexed publications report, while keeping their limits visible.</p></div>
+    <section class="public-capabilities home-features section-block" aria-labelledby="features-title">
+      <div class="section-heading"><span class="eyebrow">A PRACTICAL FIRST PASS</span><h2 id="features-title">Three tools to make the literature easier to review.</h2></div>
       <div class="capability-grid">
-        <article class="capability-item"><span class="cap-number">01</span><img class="capability-art" src="/assets/literature-search.svg" alt="Illustration of searching a scientific publication"><h3>Literature discovery</h3><p>Search real indexed records from PubMed and Europe PMC, then review titles, abstracts and source information.</p><a href="/solutions#discovery">Explore discovery <span>↗</span></a></article>
-        <article class="capability-item"><span class="cap-number">02</span><img class="capability-art" src="/assets/evidence-extraction.svg" alt="Illustration of reported evidence being organized from a study"><h3>Evidence structuring</h3><p>Organize what publications report and mark information that is absent from the available abstract.</p><a href="/solutions#assessment">Explore evidence tools <span>↗</span></a></article>
-        <article class="capability-item"><span class="cap-number">03</span><img class="capability-art" src="/assets/study-comparison-card.svg" alt="Illustration comparing details across two studies"><h3>Study comparison</h3><p>Compare record-level details and inspect similarities without presenting text overlap as clinical agreement.</p><a href="/solutions#comparison">Explore comparison <span>↗</span></a></article>
-        <article class="capability-item"><span class="cap-number">04</span><img class="capability-art" src="/assets/evidence-report.svg" alt="Illustration of a citation-linked research brief"><h3>Research briefs</h3><p>Create a source-linked evidence brief that keeps citations close to the publications they reference.</p><a href="/platform#reporting">See the workflow <span>↗</span></a></article>
+        <article class="capability-item"><img class="capability-art" src="/assets/literature-search.svg" alt="" loading="lazy"><span class="cap-number">01</span><h3>Find published studies</h3><p>Search PubMed and Europe PMC and open the indexed source records.</p></article>
+        <article class="capability-item"><img class="capability-art" src="/assets/evidence-extraction.svg" alt="" loading="lazy"><span class="cap-number">02</span><h3>See reported details</h3><p>Review study type, sample size, outcomes and stated limitations—or see when the abstract leaves them out.</p></article>
+        <article class="capability-item"><img class="capability-art" src="/assets/study-comparison-card.svg" alt="" loading="lazy"><span class="cap-number">03</span><h3>Compare and export</h3><p>Compare abstract-level details and download a source-linked evidence brief.</p></article>
       </div>
     </section>
 
-    <section class="public-how section-block">
-      <div class="section-heading"><span class="eyebrow">HOW IT WORKS</span><h2>A clear path from question to evidence map.</h2></div>
-      <div class="how-steps"><article><b>01</b><h3>Frame</h3><p>Enter a research question and inspect its derived search terms.</p></article><article><b>02</b><h3>Find</h3><p>Retrieve literature records from the connected scientific indexes.</p></article><article><b>03</b><h3>Review</h3><p>Explore abstract details, compare studies and inspect limitations.</p></article><article><b>04</b><h3>Share</h3><p>Generate and download a citation-linked research brief.</p></article></div>
+    <section class="home-limitations" aria-labelledby="limitations-title">
+      <div class="home-limitations-copy"><span class="eyebrow">KNOW THE LIMITS</span><h2 id="limitations-title">Useful for exploring—not a substitute for reading the studies.</h2></div>
+      <ul>
+        <li>Search coverage depends on the question and the records returned by each index.</li>
+        <li>Extraction uses abstracts; it can miss details or context from the full paper.</li>
+        <li>Not a systematic review, formal risk-of-bias assessment, or medical advice.</li>
+        <li>See a small, selected hand-check and its known limits in the <a href="/audit">extraction audit</a>.</li>
+      </ul>
     </section>
 
-    <section class="public-cta">
-      <div><span class="eyebrow">START WITH A QUESTION</span><h2>Bring your next research question into focus.</h2><p>Find published research, follow the source links, and review the evidence for yourself.</p></div>
-      <a class="button button-light" href="/research">Start research <span aria-hidden="true">→</span></a>
+    <section class="public-cta home-final-cta">
+      <div><span class="eyebrow">START WITH A QUESTION</span><h2>Explore the evidence behind your next question.</h2><p>Every result links back to its source record.</p></div>
+      <a class="button button-light" href="/research">Open full research workspace <span aria-hidden="true">→</span></a>
     </section>
   </main>
-  <footer class="public-footer">
-    <div class="footer-main"><div class="footer-brand-col"><a class="brand" href="/"><span class="brand-mark molecule-mark">✣</span><span>MEDSCOPE <b>AI</b></span></a><p>Find and compare published medical research, with every source linked.</p></div>
-      <div class="footer-links"><b>Explore</b><a href="/about">About us</a><a href="/platform">Platform</a><a href="/solutions">Solutions</a></div>
-      <div class="footer-links"><b>Research</b><a href="/insights">Research insights</a><a href="/research">Start research</a><a href="/dashboard">Workspace</a></div>
-      <div class="footer-links"><b>Connect</b><a href="/contact">Contact &amp; demo</a><a href="/history">Research history</a></div>
+  <footer class="public-footer home-footer">
+    <div class="footer-main">
+      <div class="footer-brand-col"><a class="brand" href="/"><span class="brand-mark molecule-mark" aria-hidden="true">◎</span><span>EvidenceLens</span></a><p>Clear, traceable research evidence.</p></div>
+      <div class="footer-links"><b>Explore</b><a href="/research">Research</a><a href="/dashboard">Workspace</a><a href="/history">History</a><a href="/audit">Extraction audit</a></div>
+      <div class="footer-links"><b>About</b><a href="/about">Our approach</a><a href="/platform">Platform</a><a href="/contact">Contact</a></div>
     </div>
-    <div class="footer-bottom"><span>© MEDSCOPE AI · Evidence intelligence for research and learning.</span><span>Research support only. Not a substitute for professional medical judgement.</span></div>
+    <div class="footer-bottom"><span>EvidenceLens is a research support tool, not a medical decision system.</span><span>Verify findings in the original publications.</span></div>
   </footer>
-  <script src="/js/main.js" defer></script><script src="/js/public.js" defer></script>
+  <script src="/js/site-chrome.js" defer></script>
+  <script src="/js/home-search.js" defer></script>
 </body>
 </html>

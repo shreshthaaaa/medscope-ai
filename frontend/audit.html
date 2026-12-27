@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read EvidenceLens's hand-check of abstract-level study extraction against 20 linked PubMed trial records.">
+  <title>Extraction audit — EvidenceLens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/public.css">
+</head>
+<body class="public-site">
+  <header class="topbar public-topbar site-header">
+    <a class="brand" href="/" aria-label="EvidenceLens home"><span class="brand-mark molecule-mark" aria-hidden="true">◎</span><span>EvidenceLens</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><span></span><span></span><span></span></button>
+    <nav class="nav-links public-nav" id="primary-nav" aria-label="Main navigation"></nav>
+  </header>
+  <main>
+    <section class="audit-hero">
+      <span class="eyebrow">A SMALL, SELECTED HAND-CHECK</span>
+      <h1>How to inspect the details behind a research summary.</h1>
+      <p>This page shows selected PubMed records and the fields we reviewed. It is not a representative benchmark or a guarantee about other papers and topics.</p>
+    </section>
+    <section class="audit-scope" aria-label="Scope of this hand-check">
+      <strong>What this check covers</strong>
+      <p>Source identity, reported sample size, broad study type, and abstract-level findings. Open each PubMed citation to verify the original record; the extractor can miss information, especially when limitations are implied rather than explicitly labeled.</p>
+    </section>
+    <section class="audit-method" aria-labelledby="audit-method-title">
+      <div><span class="eyebrow">HOW WE CHECKED</span><h2 id="audit-method-title">A transparent spot-check, not a performance score.</h2></div>
+      <ul>
+        <li>We opened each linked PubMed record, confirmed the trial identity, and read its abstract.</li>
+        <li>We compared sample-size details with the enrollment or randomized count reported in the abstract. For the Heart Protection Study, the count is noted in the PubMed title.</li>
+        <li>We reviewed broad study-type labels and checked that displayed finding notes retained important outcome direction and caveats.</li>
+        <li>This selected set is illustrative, not representative. It does not evaluate other study designs, topics, unstructured abstracts, or full-text papers. The extractor does not validate GRADE, risk of bias, or clinical certainty.</li>
+      </ul>
+    </section>
+    <section class="audit-results" aria-labelledby="audit-results-title">
+      <div class="audit-results-heading"><div><span class="eyebrow">THE SOURCE RECORDS</span><h2 id="audit-results-title">Questions linked to PubMed abstracts</h2></div><p>These examples make the source and selected extracted details easy to inspect. Use the linked abstracts to check details in context.</p></div>
+      <div class="evidence-table-scroll" role="region" aria-label="Manual extraction audit records" tabindex="0">
+        <table class="evidence-table audit-table">
+          <thead><tr><th scope="col">Question</th><th scope="col">PubMed source</th><th scope="col">Sample size reported</th><th scope="col">Study type</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-label="Question">What cardiovascular outcomes did EMPA-REG OUTCOME report for empagliflozin in type 2 diabetes?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/26378978/" target="_blank" rel="noopener noreferrer">Zinman et al. · PMID 26378978 ↗</a></td><td data-label="Sample size">7,020</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What cardiovascular outcomes did DECLARE-TIMI 58 report for dapagliflozin?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/30415602/" target="_blank" rel="noopener noreferrer">Wiviott et al. · PMID 30415602 ↗</a></td><td data-label="Sample size">17,160</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What outcomes did DAPA-HF report for dapagliflozin in heart failure?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/31535829/" target="_blank" rel="noopener noreferrer">McMurray et al. · PMID 31535829 ↗</a></td><td data-label="Sample size">4,744</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What outcomes did EMPEROR-Reduced report in heart failure?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/32865377/" target="_blank" rel="noopener noreferrer">Packer et al. · PMID 32865377 ↗</a></td><td data-label="Sample size">3,730</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What outcomes did EMPEROR-Preserved report in heart failure?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/34449189/" target="_blank" rel="noopener noreferrer">Anker et al. · PMID 34449189 ↗</a></td><td data-label="Sample size">5,988</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What cardiovascular outcomes and harms did the CANVAS Program report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/28605608/" target="_blank" rel="noopener noreferrer">Neal et al. · PMID 28605608 ↗</a></td><td data-label="Sample size">10,142</td><td data-label="Study type">Randomized trials</td></tr>
+            <tr><th scope="row" data-label="Question">What kidney outcomes did CREDENCE report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/30990260/" target="_blank" rel="noopener noreferrer">Perkovic et al. · PMID 30990260 ↗</a></td><td data-label="Sample size">4,401</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What cardiovascular outcomes did LEADER report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/27295427/" target="_blank" rel="noopener noreferrer">Marso et al. · PMID 27295427 ↗</a></td><td data-label="Sample size">9,340</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What cardiovascular outcomes did SUSTAIN-6 report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/27633186/" target="_blank" rel="noopener noreferrer">Marso et al. · PMID 27633186 ↗</a></td><td data-label="Sample size">3,297</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What cardiovascular outcomes did SELECT report without diabetes?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/37952131/" target="_blank" rel="noopener noreferrer">Lincoff et al. · PMID 37952131 ↗</a></td><td data-label="Sample size">17,604</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What kidney outcomes did FLOW report for semaglutide?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/38785209/" target="_blank" rel="noopener noreferrer">Perkovic et al. · PMID 38785209 ↗</a></td><td data-label="Sample size">3,533</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What kidney outcomes did DAPA-CKD report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/32970396/" target="_blank" rel="noopener noreferrer">Heerspink et al. · PMID 32970396 ↗</a></td><td data-label="Sample size">4,304</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What kidney outcomes did EMPA-KIDNEY report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/36331190/" target="_blank" rel="noopener noreferrer">The EMPA-KIDNEY Collaborative Group · PMID 36331190 ↗</a></td><td data-label="Sample size">6,609</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What did ASPREE report about aspirin in older adults?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/30221597/" target="_blank" rel="noopener noreferrer">McNeil et al. · PMID 30221597 ↗</a></td><td data-label="Sample size">19,114</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What did ARRIVE report about aspirin for primary prevention?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/30158069/" target="_blank" rel="noopener noreferrer">Gaziano et al. · PMID 30158069 ↗</a></td><td data-label="Sample size">12,546</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What benefits and harms did ASCEND report for aspirin?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/30146931/" target="_blank" rel="noopener noreferrer">The ASCEND Study Collaborative Group · PMID 30146931 ↗</a></td><td data-label="Sample size">15,480</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What weight-loss outcomes did STEP 1 report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" target="_blank" rel="noopener noreferrer">Wilding et al. · PMID 33567185 ↗</a></td><td data-label="Sample size">1,961</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What weight-loss outcomes did SURMOUNT-1 report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/35658024/" target="_blank" rel="noopener noreferrer">Jastreboff et al. · PMID 35658024 ↗</a></td><td data-label="Sample size">2,539</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What did SPRINT report for intensive blood-pressure control?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/26551272/" target="_blank" rel="noopener noreferrer">The SPRINT Research Group · PMID 26551272 ↗</a></td><td data-label="Sample size">9,361</td><td data-label="Study type">Randomized trial</td></tr>
+            <tr><th scope="row" data-label="Question">What cardiovascular outcomes did the Heart Protection Study report?</th><td data-label="PubMed source"><a href="https://pubmed.ncbi.nlm.nih.gov/12114036/" target="_blank" rel="noopener noreferrer">The MRC/BHF Heart Protection Study Collaborative Group · PMID 12114036 ↗</a></td><td data-label="Sample size">20,536 · Reported in PubMed title</td><td data-label="Study type">Randomized trial</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="audit-caveat">
+      <span class="eyebrow">KNOWN LIMITS FROM THIS CHECK</span>
+      <h2>One field still misses how some limitations are phrased.</h2>
+      <p>In ARRIVE, the abstract says the unexpectedly low event rate meant efficacy in the intended moderate-risk population could not be addressed. The finding summary preserves this caveat, but the separate keyword-based “limitations” field may still say “Not reported.” That field can miss limitations implied by the result rather than introduced with limitation-specific words. Review the abstract yourself.</p>
+      <p>This audit is not independent clinical validation, a systematic review, or evidence that extraction is accurate outside these 20 selected PubMed trials.</p>
+    </section>
+    <section class="public-cta audit-cta"><div><span class="eyebrow">CHECK THE SOURCE YOURSELF</span><h2>Start with a question and follow the citations.</h2><p>Search live PubMed and Europe PMC records.</p></div><a class="button button-light" href="/research">Open research workspace <span aria-hidden="true">→</span></a></section>
+  </main>
+  <footer class="public-footer"><div class="footer-main"><div class="footer-brand-col"><a class="brand" href="/"><span class="brand-mark molecule-mark" aria-hidden="true">◎</span><span>EvidenceLens</span></a><p>Clear, traceable research evidence.</p></div><div class="footer-links"><b>Research</b><a href="/research">Search literature</a><a href="/history">History</a><a href="/audit">Extraction audit</a></div><div class="footer-links"><b>About</b><a href="/about">Our approach</a><a href="/platform">Platform</a><a href="/contact">Contact</a></div></div><div class="footer-bottom"><span>Research support only, not medical advice.</span><span>Check every claim in the original source.</span></div></footer>
+  <script src="/js/site-chrome.js" defer></script>
+</body>
+</html>
