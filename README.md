@@ -1,7 +1,9 @@
-# EvidenceLens
+# EvidenceLens (MEDSCOPE AI)
 
-EvidenceLens is a local, citation-first biomedical literature search and evidence-mapping application. It retrieves real indexed publication records from PubMed and Europe PMC, ranks the returned set with BM25, and stores research sessions in SQLite.
+EvidenceLens is a citation-first biomedical literature search and evidence-mapping web application. It retrieves real indexed publication records from PubMed and Europe PMC, ranks the returned set with BM25, and stores research sessions in SQLite.
 
+> **Live Demo:** https://medscope-ai-xn1j.onrender.com/
+>
 > This is a research and learning aid, not medical advice or a clinical decision system. Abstract-level extraction is incomplete by design. Verify source publications and appraise methods independently.
 
 ## Run locally
@@ -15,7 +17,7 @@ Copy-Item .env.example .env
 uvicorn main:app --reload
 ```
 
-Open []. The public website includes Home, Ahttps://medscope-ai-xn1j.onrender.com/bout, Platform, Solutions, Research Insights, and Contact pages. The API documentation is at `/docs`; `/api/health` reports service status.
+Open `http://127.0.0.1:8000` (or the live site at https://medscope-ai-xn1j.onrender.com/). The public website includes **Home**, **Research**, **Workspace**, **History**, **Extraction Audit**, **About**, **Platform**, **Solutions**, **Research Insights**, and **Contact** pages. Interactive API documentation is at `/docs`; `/api/health` reports service status.
 
 You can also install dependencies without activating the environment:
 
@@ -24,15 +26,15 @@ You can also install dependencies without activating the environment:
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload
 ```
 
-No API key is required for basic PubMed or Europe PMC search. Set `PUBMED_EMAIL` and optionally `PUBMED_API_KEY` in `.env` for NCBI identification and rate limits. Restart the server after changing environment variables.
+No API key is required for basic PubMed or Europe PMC search. Set `PUBMED_EMAIL` and optionally `PUBMED_API_KEY` in `.env` for NCBI identification and higher rate limits. Restart the server after changing environment variables.
 
 ## Deploy on Render
 
-The included `render.yaml` configures a single Render web service for the FastAPI app and its frontend.
+The included `render.yaml` configures a single Render web service for the FastAPI app and its frontend (`frontend/`).
 
-1. Push the project to a GitHub repository.
-2. In Render, choose **New + → Blueprint**, connect the repository, and apply the `render.yaml` configuration.
-3. Wait for the service health check to pass, then open the `onrender.com` URL shown in the Render dashboard.
+1. Push your updates to the `main` branch on GitHub (`https://github.com/shreshthaaaa/medscope-ai`).
+2. In Render, choose **New + → Blueprint**, connect the repository, and apply `render.yaml` (or trigger **Manual Deploy → Deploy latest commit** on the existing `medscope-ai` service).
+3. Wait for the `/api/health` health check to pass, then open https://medscope-ai-xn1j.onrender.com/.
 
 The app does not require API keys for basic PubMed or Europe PMC search. Optional `PUBMED_EMAIL` and `PUBMED_API_KEY` values can be added as Render environment variables. The free Render service uses ephemeral storage: saved research and contact requests in SQLite can be lost when the service restarts or redeploys. Anonymous research history is isolated by a secure browser cookie, not an account; clearing that cookie loses access to that browser's saved history. Do not enter confidential or identifiable patient information.
 
@@ -55,16 +57,25 @@ Sentence-BERT embeddings, FAISS/Chroma vector search, spaCy NER, BERTopic, and a
 
 ## Endpoints
 
+### Pages
+- `/` — Home page
+- `/research` — Research search & synthesis workspace
+- `/dashboard` — Workspace dashboard
+- `/history` — Saved research history
+- `/audit` — Extraction audit
+- `/about`, `/platform`, `/solutions`, `/insights`, `/contact` — Informational & contact pages
+
+### API
 - `POST /api/research/start` — decompose a question, retrieve/rank records, and save a session.
 - `POST /api/research/search` — retrieve and rank records without saving.
 - `POST /api/research/extract` — extract abstract-reported fields.
 - `POST /api/research/compare` — compare lexical overlap for supplied records.
-- `POST /api/research/validate` — optional local NLI (503 when not configured).
+- `POST /api/research/validate` — optional local NLI (`503` when not configured).
 - `POST /api/research/gaps` — screen current result terms for possible search leads.
 - `POST /api/research/report` — generate a citation-linked evidence brief.
 - `GET /api/research/report/{session_id}/pdf` — download a PDF evidence brief.
-- `GET /api/research/history` and `DELETE /api/research/history/{session_id}` — manage local history.
+- `GET /api/research/history`, `GET /api/research/session/{session_id}`, and `DELETE /api/research/history/{session_id}` — manage local history.
 - `POST /api/contact` — validate and save a contact/demo request in SQLite. Outbound email is not configured.
 - `GET /api/health` — health check.
 
-The original WeatherLens static assets remain in the project for reference; MEDSCOPE AI is served from `frontend/`.
+The frontend served by FastAPI lives in `frontend/` (HTML, CSS, JS, and SVG assets).
