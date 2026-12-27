@@ -1,6 +1,6 @@
-# MEDSCOPE AI
+# EvidenceLens
 
-MEDSCOPE AI is a local, citation-first biomedical literature search and evidence-mapping application. It retrieves real indexed publication records from PubMed and Europe PMC, ranks the returned set with BM25, and stores research sessions in SQLite.
+EvidenceLens is a local, citation-first biomedical literature search and evidence-mapping application. It retrieves real indexed publication records from PubMed and Europe PMC, ranks the returned set with BM25, and stores research sessions in SQLite.
 
 > This is a research and learning aid, not medical advice or a clinical decision system. Abstract-level extraction is incomplete by design. Verify source publications and appraise methods independently.
 
