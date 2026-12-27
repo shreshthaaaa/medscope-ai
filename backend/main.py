@@ -96,6 +96,11 @@ def history_page():
     return FileResponse(FRONTEND_DIR / "history.html")
 
 
+@app.get("/audit")
+def audit_page():
+    return FileResponse(FRONTEND_DIR / "audit.html")
+
+
 @app.get("/about")
 def about_page():
     return FileResponse(FRONTEND_DIR / "about.html")
